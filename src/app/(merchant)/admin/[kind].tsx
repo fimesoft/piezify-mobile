@@ -74,6 +74,7 @@ function AdminListOf({ kind }: { kind: Kind }) {
       data={list.data?.pages.flatMap((p) => p.rows) ?? []}
       keyExtractor={(r) => String(r.id)}
       contentContainerStyle={listStyles.list}
+      contentInsetAdjustmentBehavior="automatic"
       ListHeaderComponent={
         <View style={{ gap: spacing.md }}>
           <Stack.Screen options={{ title: source.title }} />

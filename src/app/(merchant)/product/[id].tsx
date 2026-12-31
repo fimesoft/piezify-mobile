@@ -23,7 +23,7 @@ export default function ProductDetail() {
   const variants = p.variants?.filter((v) => Object.keys(v.attributes).length > 0) ?? [];
 
   return (
-    <ScrollView contentContainerStyle={styles.content}>
+    <ScrollView contentContainerStyle={styles.content} contentInsetAdjustmentBehavior="automatic">
       <Stack.Screen options={{ title: g.name }} />
       {g.imageUrl.length ? (
         <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false}>

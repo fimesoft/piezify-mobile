@@ -64,6 +64,9 @@ export default function Sell() {
   if (!canManage(user?.role)) {
     return <StateView kind="empty" title="Sin permiso para facturar" message="Pedile a un encargado que emita la factura." />;
   }
+  if (!user?.tenantId) {
+    return <StateView kind="empty" title="Sin comercio asignado" message="Para facturar, ingresá con un usuario del comercio." />;
+  }
 
   if (create.data) {
     return (

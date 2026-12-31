@@ -25,6 +25,7 @@ export default function Users() {
       data={users.data ?? []}
       keyExtractor={(u) => u.id}
       contentContainerStyle={listStyles.list}
+      contentInsetAdjustmentBehavior="automatic"
       ListHeaderComponent={
         <View style={{ gap: 12 }}>
           <Stack.Screen options={{ title: 'Usuarios' }} />

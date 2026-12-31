@@ -14,8 +14,12 @@ const FILTERS: (OrderStatus | undefined)[] = [undefined, 'pending', 'confirmed',
 export default function Orders() {
   const { user } = useSession();
   const [status, setStatus] = useState<OrderStatus | undefined>(undefined);
-  const orders = useOrders(status);
+  const orders = useOrders(status, !!user?.tenantId);
   const items = orders.data?.pages.flatMap((p) => p.data) ?? [];
+
+  if (user && !user.tenantId) {
+    return <StateView kind="empty" title="Sin comercio asignado" message="Los pedidos se ven con un usuario del comercio." />;
+  }
 
   return (
     <View style={styles.flex}>

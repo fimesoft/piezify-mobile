@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
-import { canManage, isGod } from '@/features/auth/roles';
+import { canManage, canSell, isGod } from '@/features/auth/roles';
 import { ROLE_LABEL } from '@/features/auth/api';
 import { useSession } from '@/features/auth/session';
 import { Button, Screen } from '@/shared/ui';
@@ -18,13 +18,13 @@ export default function More() {
         <Text style={typography.caption}>{user.email}</Text>
         <Text style={typography.label}>{ROLE_LABEL[user.role]}</Text>
       </View>
-      {canManage(user.role) ? (
+      {canSell(user) ? (
         <>
           <Button label="Vender" onPress={() => router.push('/sell')} />
           <Button label="Operaciones" variant="secondary" onPress={() => router.push('/invoices')} />
-          <Button label="Usuarios" variant="secondary" onPress={() => router.push('/users')} />
         </>
       ) : null}
+      {canManage(user.role) ? <Button label="Usuarios" variant="secondary" onPress={() => router.push('/users')} /> : null}
       <Button label="Configuración" variant="secondary" onPress={() => router.push('/settings')} />
       {isGod(user.role) ? (
         <>

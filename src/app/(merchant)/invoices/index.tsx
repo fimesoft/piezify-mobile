@@ -32,20 +32,27 @@ export default function Invoices() {
   const summary = useQuery({
     queryKey: ['panel', 'invoices', 'summary', from, to],
     queryFn: ({ signal }) => manageApi.invoiceSummary(from, to, signal),
+    enabled: !!user?.tenantId,
   });
   const list = useInfiniteQuery({
     queryKey: ['panel', 'invoices', 'list', from, to],
+    enabled: !!user?.tenantId,
     initialPageParam: 1,
     queryFn: ({ pageParam, signal }) => manageApi.invoices({ from, to, page: pageParam, limit: PAGE }, signal),
     getNextPageParam: (last, pages) => (pages.length * PAGE < last.total ? pages.length + 1 : undefined),
   });
   const items = list.data?.pages.flatMap((p) => p.data) ?? [];
 
+  if (user && !user.tenantId) {
+    return <StateView kind="empty" title="Sin comercio asignado" message="Las operaciones se ven con un usuario del comercio." />;
+  }
+
   return (
     <FlatList
       data={items}
       keyExtractor={(i) => i.id}
       contentContainerStyle={listStyles.list}
+      contentInsetAdjustmentBehavior="automatic"
       ListHeaderComponent={
         <View style={{ gap: 12 }}>
           <Segmented label="Período" options={RANGES} value={range} onChange={setRange} />

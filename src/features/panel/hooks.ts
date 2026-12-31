@@ -23,8 +23,9 @@ export function useSales(days: number) {
   return useQuery({ queryKey: panelKeys.sales(days), queryFn: ({ signal }) => panelApi.sales(days, signal) });
 }
 
-export function useOrders(status: OrderStatus | undefined) {
+export function useOrders(status: OrderStatus | undefined, enabled = true) {
   return useInfiniteQuery({
+    enabled,
     queryKey: panelKeys.orderList(status),
     initialPageParam: 1,
     queryFn: ({ pageParam, signal }) => panelApi.orders({ status, page: pageParam, limit: ORDERS_PAGE }, signal),

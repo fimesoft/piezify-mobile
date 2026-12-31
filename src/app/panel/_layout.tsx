@@ -1,6 +1,6 @@
 import { Redirect, router, Tabs } from 'expo-router';
 import { Pressable, Text } from 'react-native';
-import { canManage } from '@/features/auth/roles';
+import { canSell } from '@/features/auth/roles';
 import { useSession } from '@/features/auth/session';
 import { StateView } from '@/shared/ui';
 import { colors } from '@/shared/theme';
@@ -19,7 +19,7 @@ export default function PanelLayout() {
         tabBarLabelStyle: { fontSize: 15, fontWeight: '600' },
         headerTintColor: colors.text,
         sceneStyle: { backgroundColor: colors.background },
-        headerRight: canManage(user?.role)
+        headerRight: canSell(user)
           ? () => (
               <Pressable accessibilityRole="button" accessibilityLabel="Vender" hitSlop={8} style={{ paddingHorizontal: 16, minHeight: 44, justifyContent: 'center' }} onPress={() => router.push('/sell')}>
                 <Text style={{ color: colors.primaryPressed, fontSize: 17, fontWeight: '700' }}>Vender</Text>
