@@ -71,7 +71,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         await secureStorage.set(TOKEN_KEY, result.token);
       }
       // `login` devuelve el usuario sin los datos del tenant; `info` es la fuente completa.
-      await queryClient.fetchQuery({ queryKey: SESSION_QUERY_KEY, queryFn: ({ signal }) => authApi.me(signal) });
+      await queryClient.fetchQuery({
+        queryKey: SESSION_QUERY_KEY,
+        queryFn: ({ signal }) => authApi.me(signal),
+        staleTime: 0,
+      });
     },
     [loginMutation, queryClient],
   );
