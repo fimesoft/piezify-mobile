@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { cartActions, type CartLine, MAX_QTY, useCart } from '@/features/cart/cart-store';
@@ -109,7 +109,7 @@ export default function Cart() {
           label="Continuar"
           disabled={!quote.canCheckout}
           accessibilityHint="Se habilita cuando el precio y el stock están confirmados"
-          onPress={() => {}}
+          onPress={() => router.push({ pathname: '/store/[store]/contact', params: { store } })}
         />
       </View>
     </Screen>

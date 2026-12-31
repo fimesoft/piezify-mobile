@@ -1,16 +1,12 @@
-import { Redirect } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { ROLE_LABEL } from '@/features/auth/api';
 import { useSession } from '@/features/auth/session';
-import { Button, Screen, StateView } from '@/shared/ui';
+import { Button, Screen } from '@/shared/ui';
 import { colors, radii, spacing, typography } from '@/shared/theme';
 
-export default function Panel() {
-  const { status, user, signOut } = useSession();
-
-  if (status === 'restoring') return <StateView kind="loading" />;
-  if (!user) return <Redirect href="/" />;
-
+export default function More() {
+  const { user, signOut } = useSession();
+  if (!user) return null;
   const fullName = [user.name, user.lastname].filter(Boolean).join(' ') || user.email;
 
   return (
@@ -21,7 +17,7 @@ export default function Panel() {
         <Text style={typography.label}>{ROLE_LABEL[user.role]}</Text>
       </View>
       <Text style={[typography.body, styles.muted]}>
-        Pedidos, productos, ventas y configuración llegan en la etapa de operación.
+        Vender, editar productos, usuarios y configuración siguen disponibles en Piezify Web mientras llegan a la app.
       </Text>
       <Button label="Cerrar sesión" variant="destructive" onPress={() => void signOut()} />
     </Screen>

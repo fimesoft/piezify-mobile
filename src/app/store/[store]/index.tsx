@@ -20,10 +20,18 @@ export default function Catalog() {
 
   const onAdd = useCallback(
     (p: StorefrontProduct) => {
-      // Con variantes hay que elegir en la ficha (etapa 3); sin variantes se agrega directo.
-      if ((p.variantsCount ?? 1) > 1) return;
+      // Con variantes hay que elegir en la ficha; sin variantes se agrega directo.
+      if ((p.variantsCount ?? 1) > 1) {
+        router.push({ pathname: '/store/[store]/p/[id]', params: { store, id: String(p.id) } });
+        return;
+      }
       cartActions.add(store, p.id, undefined);
     },
+    [store],
+  );
+
+  const onOpen = useCallback(
+    (p: StorefrontProduct) => router.push({ pathname: '/store/[store]/p/[id]', params: { store, id: String(p.id) } }),
     [store],
   );
 
@@ -72,7 +80,7 @@ export default function Catalog() {
         numColumns={2}
         columnWrapperStyle={styles.row}
         contentContainerStyle={styles.list}
-        renderItem={({ item }) => <ProductCard product={item} currency={currency} onAdd={onAdd} />}
+        renderItem={({ item }) => <ProductCard product={item} currency={currency} onAdd={onAdd} onOpen={onOpen} />}
         onEndReachedThreshold={0.5}
         onEndReached={() => {
           if (products.hasNextPage && !products.isFetchingNextPage) void products.fetchNextPage();
@@ -96,10 +104,12 @@ const ProductCard = memo(function ProductCard({
   product,
   currency,
   onAdd,
+  onOpen,
 }: {
   product: StorefrontProduct;
   currency: string | null | undefined;
   onAdd: (p: StorefrontProduct) => void;
+  onOpen: (p: StorefrontProduct) => void;
 }) {
   const hasRange = product.maxPrice !== undefined && product.maxPrice > product.price;
   const price = `${hasRange ? 'Desde ' : ''}${formatPrice(product.price, currency)}`;
@@ -107,6 +117,7 @@ const ProductCard = memo(function ProductCard({
   const canQuickAdd = product.inStock && (product.variantsCount ?? 1) <= 1;
   return (
     <View style={styles.card}>
+      <Pressable accessibilityRole="link" accessibilityLabel={`${product.name}, ${price}`} style={styles.open} onPress={() => onOpen(product)}>
       {cover ? (
         <Image source={{ uri: cover }} style={styles.image} accessibilityIgnoresInvertColors accessible={false} />
       ) : (
@@ -117,6 +128,7 @@ const ProductCard = memo(function ProductCard({
       </Text>
       <Text style={typography.body}>{price}</Text>
       {!product.inStock ? <Text style={[typography.caption, styles.out]}>Sin stock</Text> : null}
+      </Pressable>
       {canQuickAdd ? (
         <Pressable
           accessibilityRole="button"
@@ -148,6 +160,7 @@ const styles = StyleSheet.create({
   row: { gap: spacing.md },
   card: { flex: 1, backgroundColor: colors.surface, borderRadius: radii.md, padding: spacing.md, gap: spacing.xs },
   image: { width: '100%', aspectRatio: 1, borderRadius: radii.sm, backgroundColor: colors.background },
+  open: { gap: spacing.xs },
   placeholder: { borderWidth: 1, borderColor: colors.border },
   out: { color: colors.error },
   add: {

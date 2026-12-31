@@ -59,6 +59,11 @@ export default function Login() {
         error={error}
       />
       <Button label="Ingresar" loading={submitting} onPress={submit} />
+      <Button
+        label="Olvidé mi contraseña"
+        variant="secondary"
+        onPress={() => router.push({ pathname: '/forgot', params: { email: email.trim().toLowerCase() } })}
+      />
     </Screen>
   );
 }

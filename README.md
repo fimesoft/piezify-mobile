@@ -64,9 +64,9 @@ docs/
 ## Etapas
 
 1. Fundaciones e inventario: hecha
-2. Alta de comercio: hecha en código; falta probarla en simulador y contra staging
-3. Compra pública
-4. Operación y paridad con la web
+2. Alta de comercio y recuperación de contraseña: hechas en código; falta probarlas en simulador y contra staging
+3. Compra pública: ficha con variantes y pedido por WhatsApp hechos en código (Mercado Pago sigue en la web)
+4. Operación y paridad con la web: panel con Inicio, Pedidos (confirmar, facturar, cancelar) y Productos (lectura) hecho en código; faltan Vender, edición de productos, carga masiva, usuarios, configuración y admin
 5. TestFlight
 
 El detalle por flujo está en [`docs/screen-matrix.md`](docs/screen-matrix.md).
