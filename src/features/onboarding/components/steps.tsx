@@ -266,7 +266,7 @@ export function DetailsStep({ initialAddress, initialPhone, country, onFinish }:
         }
         // El prefijo se quita al enviar: si el número se pegó antes de cargar los países, recién ahora se conoce.
         const national = nationalDigits(dial, phone).slice(0, 15 - dial.length);
-        return onFinish({ address: address.trim(), phone: national, internationalPhone: `+${dial}${national}` });
+        return onFinish({ address: address.trim(), phone: national, internationalPhone: national ? `+${dial}${national}` : '' });
       }}
       secondary={{ label: 'Omitir', onAction: () => onFinish({ address: '', phone: '', internationalPhone: '' }) }}
     >
