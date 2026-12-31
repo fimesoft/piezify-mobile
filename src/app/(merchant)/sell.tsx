@@ -93,7 +93,7 @@ export default function Sell() {
   const taxRate = Math.min(100, Math.max(0, Number(taxText.replace(',', '.')) || 0));
   const subtotal = lines.reduce((s, l) => s + l.unitPrice * l.quantity, 0);
   const total = subtotal + (subtotal * taxRate) / 100;
-  const results = (products.data?.pages[0]?.data ?? []).flatMap(sellables).slice(0, 12);
+  const results = (products.data?.pages[0]?.data ?? []).flatMap(sellables);
 
   const setQty = (id: string, quantity: number) =>
     setLines((prev) => (quantity <= 0 ? prev.filter((l) => l.replacementId !== id) : prev.map((l) => (l.replacementId === id ? { ...l, quantity } : l))));
