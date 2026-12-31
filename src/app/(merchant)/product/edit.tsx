@@ -102,7 +102,9 @@ function ProductForm({ product }: { product?: Product }) {
     const hasVariants = variantEdits.length > 0;
     if (!hasVariants && !(num(price) > 0)) return setError('Ingresá un precio mayor a 0.');
     if (cost.trim() && !(num(cost) >= 0)) return setError('El costo no es válido.');
-    if (!hasVariants && !Number.isInteger(num(stock))) return setError('El stock tiene que ser un número entero.');
+    const isStock = (v: string) => v.trim() !== '' && Number.isInteger(num(v)) && num(v) >= 0;
+    if (hasVariants ? !variantEdits.every((v) => isStock(v.stock)) : !isStock(stock)) return setError('El stock tiene que ser un número entero, 0 o mayor.');
+    if (hasVariants && !variantEdits.every((v) => num(v.price) > 0)) return setError('Cada variante necesita un precio mayor a 0.');
     if (!product && !user?.tenantCountry) return setError('No pudimos saber el país de tu comercio. Volvé a ingresar.');
     setError(null);
     const input: ProductInput = {
@@ -112,8 +114,8 @@ function ProductForm({ product }: { product?: Product }) {
       ...(typeId ? { productTypeId: Number(typeId) } : {}),
       ...(cost.trim() ? { cost: num(cost) } : {}),
       ...(hasVariants
-        ? { variants: variantEdits.map((v) => ({ id: v.id, price: num(v.price), stock: Number.parseInt(v.stock, 10) || 0, active: v.active })) }
-        : { price: num(price), stock: Number.parseInt(stock, 10) || 0 }),
+        ? { variants: variantEdits.map((v) => ({ id: v.id, price: num(v.price), stock: num(v.stock), active: v.active })) }
+        : { price: num(price), stock: num(stock) }),
       ...(product ? { active } : { countryCode: user?.tenantCountry ?? undefined }),
     };
     save.mutate(input, { onError: (err) => setError(manageErrorMessage(err)) });
