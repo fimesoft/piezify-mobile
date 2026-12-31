@@ -43,6 +43,8 @@ function SettingsForm({ config }: { config: TenantConfig }) {
     if (!Number.isInteger(lowN) || !Number.isInteger(normalN) || lowN < 0 || normalN <= lowN)
       return setError('El stock normal tiene que ser mayor que el bajo, y ambos enteros.');
     const digits = number.replace(/\D/g, '');
+    // La API conserva el número guardado si no llega uno nuevo: no se puede borrar.
+    if (!digits && config.whatsappNumber) return setError('El número de WhatsApp no se puede borrar; reemplazalo por otro.');
     if (mode === 'whatsapp' && digits && (digits.length < 8 || digits.length > 15))
       return setError('El WhatsApp va con código de país, entre 8 y 15 dígitos.');
     setError(null);

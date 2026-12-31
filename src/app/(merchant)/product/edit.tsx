@@ -101,6 +101,8 @@ function ProductForm({ product }: { product?: Product }) {
     if (!product && !brand && !brandSearch.trim()) return setError('Elegí o escribí una marca.');
     const hasVariants = variantEdits.length > 0;
     if (!hasVariants && !(num(price) > 0)) return setError('Ingresá un precio mayor a 0.');
+    // La API no permite quitar un SKU: sin este aviso el cambio se ignoraría en silencio.
+    if (g?.sku && !sku.trim()) return setError('El SKU no se puede borrar; reemplazalo por otro.');
     if (cost.trim() && !(num(cost) >= 0)) return setError('El costo no es válido.');
     const isStock = (v: string) => v.trim() !== '' && Number.isInteger(num(v)) && num(v) >= 0;
     if (hasVariants ? !variantEdits.every((v) => isStock(v.stock)) : !isStock(stock)) return setError('El stock tiene que ser un número entero, 0 o mayor.');
