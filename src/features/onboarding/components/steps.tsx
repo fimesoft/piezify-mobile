@@ -238,6 +238,12 @@ export interface ContactDetails {
 
 const digits = (value: string) => value.replace(/\D/g, '');
 
+/** Sin prefijo conocido (países sin cargar) se envía el número tal cual, sin inventar un `+`. */
+const toInternational = (dial: string, national: string) => {
+  if (!national) return '';
+  return dial ? `+${dial}${national}` : national;
+};
+
 /** Opcional y sin «Volver»: el correo ya está verificado. */
 export function DetailsStep({ initialAddress, initialPhone, country, onFinish }: DetailsStepProps) {
   const countries = useCountries();
@@ -251,7 +257,7 @@ export function DetailsStep({ initialAddress, initialPhone, country, onFinish }:
       title="¿Dónde está tu tienda?"
       subtitle="Podés completarlo después. Usamos tu teléfono solo para darte soporte mientras armás tu tienda."
       submitLabel="Finalizar"
-      onSubmit={() => onFinish({ address: address.trim(), phone, internationalPhone: phone ? `+${dial}${phone}` : '' })}
+      onSubmit={() => onFinish({ address: address.trim(), phone, internationalPhone: toInternational(dial, phone) })}
       secondary={{ label: 'Omitir', onAction: () => onFinish({ address: '', phone: '', internationalPhone: '' }) }}
     >
       <TextField
