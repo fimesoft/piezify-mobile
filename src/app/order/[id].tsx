@@ -1,4 +1,4 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { Redirect, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Alert, StyleSheet, Text, View } from 'react-native';
 import { useSession } from '@/features/auth/session';
@@ -11,8 +11,10 @@ import { colors, radii, spacing, typography } from '@/shared/theme';
 
 export default function OrderDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const { status } = useSession();
   const order = useOrder(id);
 
+  if (status === 'signedOut') return <Redirect href="/" />;
   if (order.isPending) return <StateView kind="loading" />;
   if (order.isError) return <StateView kind="error" error={order.error} onRetry={() => void order.refetch()} />;
   return <OrderView order={order.data} />;
