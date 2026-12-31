@@ -57,10 +57,8 @@ export function useOrderAction(order: Order) {
       }
       return panelApi.fulfillOrder(order.id);
     },
-    onSettled: () => {
-      void queryClient.invalidateQueries({ queryKey: panelKeys.orders });
-      void queryClient.invalidateQueries({ queryKey: panelKeys.dashboard });
-    },
+    // Facturar suma ventas y cancelar devuelve stock: se refresca todo el panel.
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['panel'] }),
   });
 }
 
