@@ -29,8 +29,7 @@ export default function RootLayout() {
             <Stack.Screen name="forgot" options={{ title: 'Recuperar contraseña' }} />
             <Stack.Screen name="reset" options={{ title: 'Nueva contraseña' }} />
             <Stack.Screen name="panel" options={{ headerShown: false }} />
-            <Stack.Screen name="order/[id]" options={{ title: 'Pedido' }} />
-            <Stack.Screen name="product/[id]" options={{ title: 'Producto' }} />
+            <Stack.Screen name="(merchant)" options={{ headerShown: false }} />
           </Stack>
         </SessionProvider>
       </QueryClientProvider>

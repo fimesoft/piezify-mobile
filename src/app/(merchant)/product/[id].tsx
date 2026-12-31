@@ -1,4 +1,4 @@
-import { Redirect, Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSession } from '@/features/auth/session';
 import { toAmount } from '@/features/panel/api';
@@ -10,11 +10,10 @@ import { colors, radii, spacing, typography } from '@/shared/theme';
 
 export default function ProductDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { user, status } = useSession();
+  const { user } = useSession();
   const product = useProduct(id);
   const currency = user?.tenantCurrency;
 
-  if (status === 'signedOut') return <Redirect href="/" />;
   if (product.isPending) return <StateView kind="loading" />;
   if (product.isError) return <StateView kind="error" error={product.error} onRetry={() => void product.refetch()} />;
 

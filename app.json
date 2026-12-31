@@ -30,7 +30,15 @@
       "expo-router",
       "expo-secure-store",
       "expo-sqlite",
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Piezify usa tus fotos para cargar imágenes de tus productos.",
+          "cameraPermission": "Piezify usa la cámara para sacar fotos de tus productos.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "scheme": "piezify"
   }

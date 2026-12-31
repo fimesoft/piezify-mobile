@@ -49,7 +49,8 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   signal?.addEventListener('abort', abortFromCaller);
 
   const headers: Record<string, string> = { Accept: 'application/json', 'X-Client': 'piezify-ios', ...options.headers };
-  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const isForm = body instanceof FormData;
+  if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json';
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
 
@@ -58,7 +59,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     res = await fetch(buildUrl(path, query), {
       method,
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
       // La API actual autentica con la cookie httpOnly `token`; ver docs/api-contracts.md.
       credentials: 'include',
       signal: controller.signal,
