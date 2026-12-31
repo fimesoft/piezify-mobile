@@ -81,6 +81,8 @@ export default function Sell() {
             setLines([]);
             setBuyer({ name: '', lastname: '', doc: '', phone: '' });
             setNotes('');
+            setPayment('cash');
+            setTaxText('0');
           }}
         />
         <Button label="Ver la factura" variant="secondary" onPress={() => router.replace({ pathname: '/invoices/[id]', params: { id: create.data.id } })} />
