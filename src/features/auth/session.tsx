@@ -29,7 +29,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     currentToken = null;
     void secureStorage.remove(TOKEN_KEY);
     queryClient.cancelQueries();
-    queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== 'storefront' });
+    // La query de sesión no se elimina: su observador debe recibir el `null`.
+    queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== 'storefront' && q.queryKey[0] !== 'auth' });
     queryClient.setQueryData(SESSION_QUERY_KEY, null);
   }, [queryClient]);
 
