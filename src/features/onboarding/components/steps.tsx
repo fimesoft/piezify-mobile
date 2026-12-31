@@ -238,13 +238,11 @@ export interface ContactDetails {
 
 const digits = (value: string) => value.replace(/\D/g, '');
 
-/** Un número pegado con `+<prefijo>` del país elegido se guarda sin ese prefijo. */
+/** Quita el `+<prefijo>` del país elegido si el número se ingresó en formato internacional. */
 const nationalDigits = (dial: string, value: string) => {
   const d = digits(value);
   return dial && value.trim().startsWith('+') && d.startsWith(dial) ? d.slice(dial.length) : d;
 };
-
-
 
 /** Opcional y sin «Volver»: el correo ya está verificado. */
 export function DetailsStep({ initialAddress, initialPhone, country, onFinish }: DetailsStepProps) {
@@ -260,13 +258,15 @@ export function DetailsStep({ initialAddress, initialPhone, country, onFinish }:
       subtitle="Podés completarlo después. Usamos tu teléfono solo para darte soporte mientras armás tu tienda."
       submitLabel="Finalizar"
       onSubmit={() => {
-        if (!phone) return onFinish({ address: address.trim(), phone, internationalPhone: '' });
+        if (!digits(phone)) return onFinish({ address: address.trim(), phone: '', internationalPhone: '' });
         // Sin el prefijo del país el número quedaría incompleto: se pide reintentar u omitir el teléfono.
         if (!dial) {
           void countries.refetch();
           return 'No pudimos cargar el código de tu país. Probá de nuevo o dejá el teléfono vacío.';
         }
-        return onFinish({ address: address.trim(), phone, internationalPhone: `+${dial}${phone}` });
+        // El prefijo se quita al enviar: si el número se pegó antes de cargar los países, recién ahora se conoce.
+        const national = nationalDigits(dial, phone).slice(0, 15 - dial.length);
+        return onFinish({ address: address.trim(), phone: national, internationalPhone: `+${dial}${national}` });
       }}
       secondary={{ label: 'Omitir', onAction: () => onFinish({ address: '', phone: '', internationalPhone: '' }) }}
     >
@@ -281,7 +281,7 @@ export function DetailsStep({ initialAddress, initialPhone, country, onFinish }:
       <TextField
         label={dial ? `Teléfono (opcional, +${dial})` : 'Teléfono (opcional)'}
         value={phone}
-        onChangeText={(v) => setPhone(nationalDigits(dial, v).slice(0, 15 - dial.length))}
+        onChangeText={(v) => setPhone(`${v.trim().startsWith('+') ? '+' : ''}${digits(v).slice(0, 15)}`)}
         keyboardType="phone-pad"
         autoComplete="tel-national"
         textContentType="telephoneNumber"
