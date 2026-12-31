@@ -1,11 +1,12 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSession } from '@/features/auth/session';
 import { toAmount } from '@/features/panel/api';
 import { useProduct } from '@/features/panel/hooks';
 import { productPrice } from '@/features/panel/labels';
 import { formatPrice, optionLabel } from '@/features/storefront/format';
-import { StateView } from '@/shared/ui';
+import { canManage } from '@/features/auth/roles';
+import { Button, StateView } from '@/shared/ui';
 import { colors, radii, spacing, typography } from '@/shared/theme';
 
 export default function ProductDetail() {
@@ -61,7 +62,7 @@ export default function ProductDetail() {
           ))}
         </View>
       ) : null}
-      <Text style={[typography.caption, styles.center]}>La edición de productos llega en la próxima etapa; mientras tanto, usá Piezify Web.</Text>
+      {canManage(user?.role) ? <Button label="Editar" onPress={() => router.push({ pathname: '/product/edit', params: { id: p.id } })} /> : null}
     </ScrollView>
   );
 }
@@ -72,5 +73,4 @@ const styles = StyleSheet.create({
   card: { backgroundColor: colors.surface, borderRadius: radii.md, padding: spacing.lg, gap: spacing.xs },
   line: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.md },
   flex: { flex: 1 },
-  center: { textAlign: 'center' },
 });

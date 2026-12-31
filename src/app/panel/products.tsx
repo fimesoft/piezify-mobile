@@ -1,11 +1,12 @@
 import { router } from 'expo-router';
 import { memo, useDeferredValue, useState } from 'react';
 import { FlatList, Image, Pressable, RefreshControl, StyleSheet, Text, TextInput, View } from 'react-native';
+import { canManage } from '@/features/auth/roles';
 import { useSession } from '@/features/auth/session';
 import type { Product } from '@/features/panel/api';
 import { useProducts } from '@/features/panel/hooks';
 import { productPrice } from '@/features/panel/labels';
-import { StateView } from '@/shared/ui';
+import { Button, StateView } from '@/shared/ui';
 import { colors, MIN_TOUCH, radii, spacing, typography } from '@/shared/theme';
 
 export default function Products() {
@@ -28,6 +29,16 @@ export default function Products() {
         returnKeyType="search"
         style={styles.search}
       />
+      {canManage(user?.role) ? (
+        <View style={styles.actions}>
+          <View style={styles.flex}>
+            <Button label="Nuevo producto" onPress={() => router.push('/product/edit')} />
+          </View>
+          <View style={styles.flex}>
+            <Button label="Carga masiva" variant="secondary" onPress={() => router.push('/bulk-upload')} />
+          </View>
+        </View>
+      ) : null}
       <FlatList
         data={items}
         keyExtractor={(p) => p.id}
@@ -93,6 +104,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     backgroundColor: colors.surface,
   },
+  actions: { flexDirection: 'row', gap: spacing.sm, paddingHorizontal: spacing.lg, paddingTop: spacing.md },
   list: { padding: spacing.lg, gap: spacing.md, flexGrow: 1 },
   row: { flexDirection: 'row', gap: spacing.md, backgroundColor: colors.surface, borderRadius: radii.md, padding: spacing.md },
   pressed: { opacity: 0.7 },
