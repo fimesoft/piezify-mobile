@@ -34,13 +34,7 @@ export default function Welcome() {
         <Text style={[typography.body, styles.muted]}>Vendé y administrá tu comercio desde el teléfono.</Text>
       </View>
       <Button label="Ingresar" onPress={() => router.push('/login')} />
-      <Button
-        label="Crear mi comercio"
-        variant="secondary"
-        disabled
-        accessibilityHint="Disponible en la próxima etapa"
-        onPress={() => {}}
-      />
+      <Button label="Crear mi comercio" variant="secondary" onPress={() => router.push('/onboarding')} />
       <View style={styles.divider} />
       <TextField
         label="Ir a una tienda"

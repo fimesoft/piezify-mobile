@@ -63,8 +63,8 @@ docs/
 
 ## Etapas
 
-1. Fundaciones e inventario (esta etapa)
-2. Alta de comercio
+1. Fundaciones e inventario: hecha
+2. Alta de comercio: hecha en código; falta probarla en simulador y contra staging
 3. Compra pública
 4. Operación y paridad con la web
 5. TestFlight

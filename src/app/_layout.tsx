@@ -25,6 +25,7 @@ export default function RootLayout() {
           >
             <Stack.Screen name="index" options={{ headerShown: false }} />
             <Stack.Screen name="login" options={{ title: 'Ingresar', presentation: 'modal' }} />
+            <Stack.Screen name="onboarding" options={{ title: 'Crear mi comercio' }} />
             <Stack.Screen name="panel" options={{ title: 'Mi comercio' }} />
           </Stack>
         </SessionProvider>

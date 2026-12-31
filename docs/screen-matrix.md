@@ -18,6 +18,8 @@ Columna **Verif.**: ✅ activo en código · 🔶 activo en código, requiere co
 
 Orden verificado en `components/features/onboarding/OnboardingFlow` (8 pasos + bienvenida y celebración). Un solo `POST /api/onboarding` crea **cuenta (usuario MODERATOR)**, **tienda digital (tenant + subdominio derivado del nombre)** y **primer local físico (branch con el mismo nombre)**.
 
+En mobile vive en `src/features/onboarding` (ruta `/onboarding`). El borrador se guarda en el dispositivo sin contraseña, código ni `emailProof`; al reabrir la app se retoma desde la contraseña, como la web tras recargar. Ante un timeout de `POST /onboarding` no se reintenta: se pide probar el ingreso primero.
+
 | Paso | Campos | API | Estados / errores | Fase | Verif. |
 |---|---|---|---|---|---|
 | 0 Bienvenida | — | — | — | F2 | ✅ |

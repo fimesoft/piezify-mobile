@@ -16,6 +16,8 @@ interface SessionValue {
   status: SessionStatus;
   user: SessionUser | null;
   signIn: (email: string, password: string) => Promise<void>;
+  /** Toma la sesión que la API ya abrió (cookie y, si llega, token), p. ej. tras el alta. */
+  adoptSession: (token?: string) => Promise<void>;
   signOut: () => Promise<void>;
 }
 
@@ -63,21 +65,28 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     mutationFn: ({ email, password }: { email: string; password: string }) => authApi.login(email, password),
   });
 
-  const signIn = useCallback(
-    async (email: string, password: string) => {
-      const result = await loginMutation.mutateAsync({ email, password });
-      if (result.token) {
-        currentToken = result.token;
-        await secureStorage.set(TOKEN_KEY, result.token);
+  const adoptSession = useCallback(
+    async (token?: string) => {
+      if (token) {
+        currentToken = token;
+        await secureStorage.set(TOKEN_KEY, token);
       }
-      // `login` devuelve el usuario sin los datos del tenant; `info` es la fuente completa.
+      // `login` y el alta devuelven el usuario sin los datos del tenant; `info` es la fuente completa.
       await queryClient.fetchQuery({
         queryKey: SESSION_QUERY_KEY,
         queryFn: ({ signal }) => authApi.me(signal),
         staleTime: 0,
       });
     },
-    [loginMutation, queryClient],
+    [queryClient],
+  );
+
+  const signIn = useCallback(
+    async (email: string, password: string) => {
+      const result = await loginMutation.mutateAsync({ email, password });
+      await adoptSession(result.token);
+    },
+    [loginMutation, adoptSession],
   );
 
   const signOut = useCallback(async () => {
@@ -94,8 +103,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     if (tokenLoaded && !me.isPending) status = user ? 'signedIn' : 'signedOut';
     // Sin red al restaurar: no hay usuario confirmado, se trata como sin sesión.
     if (tokenLoaded && me.isError && !user) status = 'signedOut';
-    return { status, user, signIn, signOut };
-  }, [me.data, me.isPending, me.isError, tokenLoaded, signIn, signOut]);
+    return { status, user, signIn, adoptSession, signOut };
+  }, [me.data, me.isPending, me.isError, tokenLoaded, signIn, adoptSession, signOut]);
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }

@@ -20,7 +20,15 @@ export interface CreateOnboardingPayload {
   phone?: string;
 }
 
+export interface StoreType {
+  id: number;
+  name: string;
+  normalizedName: string;
+  icon: string;
+}
+
 export const onboardingApi = {
+  storeTypes: (signal?: AbortSignal) => request<StoreType[]>('/store-types', { signal }),
   countries: (signal?: AbortSignal) => request<OnboardingCountry[]>('/onboarding/countries', { signal }),
   checkStoreName: (name: string, signal?: AbortSignal) =>
     request<{ available: true }>('/onboarding/store-name', { query: { name }, signal }),
