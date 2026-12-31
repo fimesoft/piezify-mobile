@@ -6,6 +6,7 @@ import { canManage } from '@/features/auth/roles';
 import { useSession } from '@/features/auth/session';
 import { manageApi, type PaymentMethod } from '@/features/manage/api';
 import { manageErrorMessage } from '@/features/manage/errors';
+import { ApiError } from '@/shared/api/errors';
 import { Card, ErrorText, listStyles, Segmented } from '@/features/manage/ui';
 import { type Product, toAmount } from '@/features/panel/api';
 import { useProducts } from '@/features/panel/hooks';
@@ -120,7 +121,14 @@ export default function Sell() {
               notes: notes.trim() || undefined,
               items: lines.map(({ replacementId, description, quantity, unitPrice }) => ({ replacementId, description, quantity, unitPrice })),
             },
-            { onError: (err) => setError(manageErrorMessage(err)) },
+            {
+              onError: (err) =>
+                setError(
+                  err instanceof ApiError && (err.kind === 'timeout' || err.kind === 'network')
+                    ? 'No sabemos si la factura se emitió. Revisá Operaciones antes de volver a emitirla.'
+                    : manageErrorMessage(err),
+                ),
+            },
           ),
       },
     ]);
