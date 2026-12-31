@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as DocumentPicker from 'expo-document-picker';
 import { useEffect, useState } from 'react';
-import { Text } from 'react-native';
+import { Alert, Text } from 'react-native';
 import { manageApi } from '@/features/manage/api';
 import { manageErrorMessage } from '@/features/manage/errors';
 import { Card, ErrorText } from '@/features/manage/ui';
@@ -33,8 +33,16 @@ export default function BulkUpload() {
     const file = result.canceled ? undefined : result.assets[0];
     if (!file) return;
     if (!file.name.toLowerCase().endsWith('.csv')) return setError('El archivo tiene que ser .csv.');
-    setJobId(null);
-    upload.mutate({ uri: file.uri, name: file.name, mimeType: file.mimeType ?? 'text/csv' }, { onError: (err) => setError(manageErrorMessage(err)) });
+    Alert.alert('Cargar productos', `Se van a importar los productos de «${file.name}».`, [
+      { text: 'Cancelar', style: 'cancel' },
+      {
+        text: 'Cargar',
+        onPress: () => {
+          setJobId(null);
+          upload.mutate({ uri: file.uri, name: file.name, mimeType: file.mimeType ?? 'text/csv' }, { onError: (err) => setError(manageErrorMessage(err)) });
+        },
+      },
+    ]);
   };
 
   const d = job.data;
