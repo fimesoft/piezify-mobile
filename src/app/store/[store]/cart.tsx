@@ -58,7 +58,10 @@ export default function Cart() {
         keyExtractor={(l) => `${l.id}:${l.variantId ?? ''}`}
         contentContainerStyle={styles.list}
         renderItem={({ item, index }) => {
-          const q = quote.data?.lines[index];
+          // Mientras se recotiza, la cotización mostrada es la del carrito anterior: se busca por producto, no por posición.
+          const q = quote.isPlaceholderData
+            ? quote.data?.lines.find((l) => l.id === item.id && (item.variantId === undefined || l.variantId === item.variantId))
+            : quote.data?.lines[index];
           const name = q?.name ?? `Producto ${item.id}`;
           const warning = lineStatusText(q);
           return (
