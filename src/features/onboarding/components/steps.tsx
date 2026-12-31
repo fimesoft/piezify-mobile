@@ -238,6 +238,12 @@ export interface ContactDetails {
 
 const digits = (value: string) => value.replace(/\D/g, '');
 
+/** Un número pegado con `+<prefijo>` del país elegido se guarda sin ese prefijo. */
+const nationalDigits = (dial: string, value: string) => {
+  const d = digits(value);
+  return dial && value.trim().startsWith('+') && d.startsWith(dial) ? d.slice(dial.length) : d;
+};
+
 /** Sin prefijo conocido (países sin cargar) se envía el número tal cual, sin inventar un `+`. */
 const toInternational = (dial: string, national: string) => {
   if (!national) return '';
@@ -271,7 +277,7 @@ export function DetailsStep({ initialAddress, initialPhone, country, onFinish }:
       <TextField
         label={dial ? `Teléfono (opcional, +${dial})` : 'Teléfono (opcional)'}
         value={phone}
-        onChangeText={(v) => setPhone(digits(v).slice(0, 15 - dial.length))}
+        onChangeText={(v) => setPhone(nationalDigits(dial, v).slice(0, 15 - dial.length))}
         keyboardType="phone-pad"
         autoComplete="tel-national"
         textContentType="telephoneNumber"
