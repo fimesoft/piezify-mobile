@@ -244,11 +244,7 @@ const nationalDigits = (dial: string, value: string) => {
   return dial && value.trim().startsWith('+') && d.startsWith(dial) ? d.slice(dial.length) : d;
 };
 
-/** Sin prefijo conocido (países sin cargar) se envía el número tal cual, sin inventar un `+`. */
-const toInternational = (dial: string, national: string) => {
-  if (!national) return '';
-  return dial ? `+${dial}${national}` : national;
-};
+
 
 /** Opcional y sin «Volver»: el correo ya está verificado. */
 export function DetailsStep({ initialAddress, initialPhone, country, onFinish }: DetailsStepProps) {
@@ -263,7 +259,15 @@ export function DetailsStep({ initialAddress, initialPhone, country, onFinish }:
       title="¿Dónde está tu tienda?"
       subtitle="Podés completarlo después. Usamos tu teléfono solo para darte soporte mientras armás tu tienda."
       submitLabel="Finalizar"
-      onSubmit={() => onFinish({ address: address.trim(), phone, internationalPhone: toInternational(dial, phone) })}
+      onSubmit={() => {
+        if (!phone) return onFinish({ address: address.trim(), phone, internationalPhone: '' });
+        // Sin el prefijo del país el número quedaría incompleto: se pide reintentar u omitir el teléfono.
+        if (!dial) {
+          void countries.refetch();
+          return 'No pudimos cargar el código de tu país. Probá de nuevo o dejá el teléfono vacío.';
+        }
+        return onFinish({ address: address.trim(), phone, internationalPhone: `+${dial}${phone}` });
+      }}
       secondary={{ label: 'Omitir', onAction: () => onFinish({ address: '', phone: '', internationalPhone: '' }) }}
     >
       <TextField
